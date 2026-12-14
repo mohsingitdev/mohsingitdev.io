@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { useRouter } from './context/RouterContext';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { SiteNav } from './v3/SiteNav';
@@ -6,13 +6,11 @@ import { SiteFooter } from './v3/SiteFooter';
 import { Home } from './v3/Home';
 import { Backdrop } from './v3/Backdrop';
 import { LINKS } from './v3/content';
+import { countView } from './v3/analytics';
 
 // Sub-pages keep their existing components and load on demand.
 const CalendlySection = lazy(() =>
   import('./components/CalendlySection').then((m) => ({ default: m.CalendlySection }))
-);
-const ResumeRequestModal = lazy(() =>
-  import('./components/ResumeRequestModal').then((m) => ({ default: m.ResumeRequestModal }))
 );
 const RemoteAIEngineerPage = lazy(() =>
   import('./pages/RemoteAIEngineerPage').then((m) => ({ default: m.RemoteAIEngineerPage }))
@@ -24,6 +22,7 @@ const ServicesV3 = lazy(() => import('./v3/ServicesV3').then((m) => ({ default: 
 const BlogPage = lazy(() =>
   import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
 );
+const Hire = lazy(() => import('./v3/Hire').then((m) => ({ default: m.Hire })));
 const LegalPage = lazy(() =>
   import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
 );
@@ -35,9 +34,9 @@ const PageLoader: React.FC = () => (
 const LEGAL = ['/privacy', '/terms', '/cookies', '/refunds'];
 
 export const App: React.FC = () => {
-  const { currentPath } = useRouter();
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const openResume = () => setIsResumeModalOpen(true);
+  const { currentPath, navigate } = useRouter();
+  // Every "request my CV" button goes to the /hire page.
+  const openResume = () => navigate('/hire');
 
   // Per-route tab/search title (legal pages set their own).
   useEffect(() => {
@@ -46,8 +45,10 @@ export const App: React.FC = () => {
     const t = currentPath.startsWith('/services') ? 'AI engineering engagements'
       : currentPath.startsWith('/case-studies') ? 'Reference architectures'
       : currentPath.startsWith('/blog') ? 'Production AI field notes'
-      : currentPath === '/remote-ai-engineer' ? 'Remote AI engineer for hire' : '';
+      : currentPath === '/remote-ai-engineer' ? 'Remote AI engineer for hire'
+      : currentPath === '/hire' ? 'CV for hiring teams' : '';
     document.title = t ? `${t} | Mohsin Qureshi` : base;
+    countView(currentPath, document.title);
   }, [currentPath]);
 
   // Sub-pages render a Calendly section; fall back to the booking page if it isn't on screen.
@@ -66,6 +67,8 @@ export const App: React.FC = () => {
     page = <ServicesV3 onRequestResume={openResume} />;
   } else if (currentPath.startsWith('/blog')) {
     page = (<><BlogPage slug={currentPath.replace(/^\/blog\/?/, '') || undefined} onBookCall={scrollToBooking} /><CalendlySection /></>);
+  } else if (currentPath === '/hire') {
+    page = <Hire />;
   } else if (LEGAL.includes(currentPath)) {
     page = <LegalPage />;
   }
@@ -82,12 +85,6 @@ export const App: React.FC = () => {
       </a>
 
       <SiteNav />
-
-      {isResumeModalOpen && (
-        <Suspense fallback={null}>
-          <ResumeRequestModal isOpen={isResumeModalOpen} onClose={() => setIsResumeModalOpen(false)} />
-        </Suspense>
-      )}
 
       <main id="main-content" className="flex-1 relative z-10">
         {page ? <Suspense fallback={<PageLoader />}>{page}</Suspense> : <Home onRequestResume={openResume} />}
