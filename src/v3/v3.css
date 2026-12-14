@@ -603,3 +603,24 @@ main > :not(.v3) .text-gradient-gold, main > :not(.v3) .text-gradient-titanium {
 .v3-icp-cta { justify-self: start; text-align: left; color: var(--v3-signal-text); }
 @media (max-width: 960px) { .v3-icps { grid-template-columns: 1fr; } }
 .v3-faq-section .v3-cta-row, #faq .v3-split-head .v3-cta-row { margin-top: 8px; }
+
+/* /hire: recruiter page */
+.v3-hire { padding: 8px 0 112px; }
+.v3-hire-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.v3-hire-pick, .v3-hire-out { padding: 28px; display: grid; gap: 18px; align-content: start; }
+.v3-hire-k { margin: 0; color: var(--v3-trace); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.v3-hire-roles { display: grid; gap: 8px; }
+.v3-hire-role { text-align: left; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--v3-line); background: none; color: var(--v3-mute); font: inherit; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+.v3-hire-role:hover { color: var(--v3-paper); }
+.v3-hire-role[aria-checked='true'] { color: var(--v3-paper); border-color: var(--v3-signal); box-shadow: 0 0 0 3px rgba(var(--v3-signal-rgb), .14); }
+.v3-hire-jd { display: grid; gap: 8px; }
+.v3-hire-jd textarea { font-family: var(--v3-body); font-size: 15px; color: var(--v3-paper); background: var(--v3-input); border: 1px solid var(--v3-line); border-radius: 12px; padding: 11px 14px; resize: vertical; min-height: 140px; width: 100%; box-sizing: border-box; }
+.v3-hire-jd textarea:focus { outline: none; border-color: var(--v3-signal); box-shadow: 0 0 0 3px rgba(var(--v3-signal-rgb), .18); }
+.v3-hire-sum { margin: 0; font-family: var(--v3-serif); font-size: 24px; line-height: 1.3; }
+.v3-hire-work { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--v3-line-2); padding-top: 18px; }
+.v3-hire-work article { display: grid; gap: 8px; align-content: start; }
+.v3-hire-work p { margin: 0; }
+.v3-hire-cv { display: grid; gap: 14px; border-top: 1px solid var(--v3-line-2); padding-top: 18px; }
+.v3-hire-form { display: grid; gap: 14px; }
+.v3-hire-done { margin: 0; font-size: 17px; }
+@media (max-width: 900px) { .v3-hire-grid { grid-template-columns: 1fr; } .v3-hire-work { grid-template-columns: 1fr; } .v3-hire-pick, .v3-hire-out { padding: 22px 18px; } }

@@ -10,6 +10,7 @@ const ITEMS: { label: string; to: string; match?: string }[] = [
   { label: 'Why me', to: '/#why' },
   { label: 'Work', to: '/#work' },
   { label: 'Services', to: '/services', match: '/services' },
+  { label: 'Hiring?', to: '/hire', match: '/hire' },
   { label: 'FAQ', to: '/#faq' },
   { label: 'Contact', to: '/#contact' },
 ];

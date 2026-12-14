@@ -19,6 +19,14 @@ const routes = [
     schemaType: 'ProfilePage'
   },
   {
+    path: 'hire',
+    title: 'CV for hiring teams | Mohsin Qureshi',
+    description: 'Pick the role or paste the job post and get the matching CV: forward-deployed AI engineer, AI/ML engineer, AI platform and LLMOps, or applied AI solutions architect.',
+    h1: 'The CV that fits your role',
+    bodyText: 'Four CV versions for forward-deployed, AI/ML, AI platform and solutions architect roles, each with two delivery examples from client work since 2021.',
+    schemaType: 'ProfilePage'
+  },
+  {
     path: 'case-studies',
     title: 'Reference architectures | Mohsin Qureshi',
     description: 'How I design production RAG and LLM routing systems: architecture, evaluation, failure modes and trade-offs.',
